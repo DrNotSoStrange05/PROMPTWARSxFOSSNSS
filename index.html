@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Wars × FOSS NSS — Build with AI, Live On Stage</title>
+  <meta name="description" content="India's in-person AI prompting championship at NSS College of Engineering. Craft the sharpest prompt. Out-vibe your rivals. Win big." />
+  <meta property="og:title" content="Prompt Wars × FOSS NSS" />
+  <meta property="og:description" content="The in-person AI prompting championship hosted by FOSS Cell, NSSCE. Craft the perfect prompt. Out-engineer your rivals." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Theme init — prevents flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('foss-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ====================================================
+       NAVBAR
+       ==================================================== -->
+  <div class="nav-container">
+    <nav role="navigation" aria-label="Main navigation">
+      <a class="nav-logo" href="#" aria-label="Prompt Wars Home">
+        <div class="nav-logo-icon" aria-hidden="true">PW</div>
+        <div class="nav-logo-wordmark"><span>PROMPT WARS</span> × FOSS NSS</div>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="menubar">
+        <li role="none"><a href="#about"  role="menuitem">About</a></li>
+        <li role="none"><a href="#format" role="menuitem">Format</a></li>
+        <li role="none"><a href="#rules"  role="menuitem">Rules</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark/light theme"
+          title="Toggle theme"
+        >🌙</button>
+        <a
+          href="#"
+          class="nav-register"
+          id="nav-register-btn"
+          aria-label="Register for Prompt Wars"
+        >Register →</a>
+        <button
+          class="nav-hamburger"
+          id="hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+    <a href="#about"    id="mn-about">About</a>
+    <a href="#format"   id="mn-format">Format</a>
+    <a href="#rules"    id="mn-rules">Rules</a>
+    <a href="#register" id="mn-register">Register →</a>
+  </div>
+
+  <!-- ====================================================
+       HERO
+       ==================================================== -->
+  <section class="hero" id="home" aria-labelledby="hero-heading">
+    <div class="hero-badge" aria-label="Hosted by FOSS Cell NSSCE">
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      In-Person Edition · FOSS Cell, NSSCE
+    </div>
+
+    <div class="hero-eyebrow">Build with AI · Vibe Code · Conquer</div>
+
+    <h1 class="hero-title" id="hero-heading">
+      <span class="line1">PROMPT</span>
+      <span class="line2" data-text="WARS">WARS</span>
+      <span class="line3"><span class="x">×</span> FOSS NSS</span>
+    </h1>
+
+    <p class="hero-tagline">
+      The ultimate in-person AI prompting championship. One challenge, one prompt,
+      one winner. Show us what you're made of.
+    </p>
+
+    <p class="hero-typewriter" aria-live="polite">
+      <span id="typewriter-text"></span><span class="cursor" aria-hidden="true"></span>
+    </p>
+
+    <div class="hero-actions">
+      <a
+        href="#"
+        class="btn-primary"
+        id="hero-register-btn"
+        aria-label="Register for Prompt Wars"
+      >
+        ⚡ Register Now
+      </a>
+      <a href="#about" class="btn-outline" aria-label="Learn more about the event">
+        Learn More ↓
+      </a>
+    </div>
+
+    <div class="hero-stats" role="list" aria-label="Event highlights">
+      <div class="stat-item" role="listitem">
+        <span class="stat-num">1<span> Day</span></span>
+        <div class="stat-label">One Day Only</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item" role="listitem">
+        <span class="stat-num">🤫</span>
+        <div class="stat-label">Secret Challenge</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item" role="listitem">
+        <span class="stat-num">⚡</span>
+        <div class="stat-label">Vibe Coding</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item" role="listitem">
+        <span class="stat-num">🏆</span>
+        <div class="stat-label">Prizes & Certs</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-mouse"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ====================================================
+       ABOUT
+       ==================================================== -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="section-inner">
+      <div class="section-label" aria-hidden="true">What is this?</div>
+      <h2 class="section-heading" id="about-heading">
+        Prompt Wars meets <span class="accent">FOSS NSS</span>
+      </h2>
+      <p class="section-sub">
+        Inspired by Google's Build with AI initiative — now live, in-person, on your campus.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            <strong>Prompt Wars</strong> is where AI meets human ingenuity. Born from Google's
+            "Build with AI" movement, it's a competition that asks a simple question:
+            can you communicate better with AI than anyone else in the room?
+          </p>
+          <p>
+            Every participant gets the same challenge. You write <strong>one prompt.</strong>
+            The AI does the work. Judges score the output on correctness, efficiency,
+            and creative thinking. It's prompt engineering as a sport.
+          </p>
+          <p>
+            This is <strong>FOSS NSS's in-person edition</strong> — a live, on-stage,
+            audience-witnessed battle where the best prompter at NSSCE takes home the title.
+          </p>
+          <div class="about-tags">
+            <span class="tag-chip">🤖 AI Prompting</span>
+            <span class="tag-chip">💻 Code Generation</span>
+            <span class="tag-chip">⚡ Vibe Coding</span>
+            <span class="tag-chip">🏆 Live Competition</span>
+          </div>
+        </div>
+
+        <div class="about-visual reveal reveal-delay-2">
+          <div class="vibe-card">
+            <div class="vibe-card-header">
+              <div class="vibe-icon" aria-hidden="true">⚔️</div>
+              <div>
+                <h3>How it works</h3>
+                <p>Your weapon is a single line of text</p>
+              </div>
+            </div>
+            <div class="vibe-steps">
+              <div class="vibe-step">
+                <div class="step-num" aria-hidden="true">1</div>
+                <div class="step-text">
+                  <strong>You receive a challenge</strong>
+                  <span>A code-generation task is revealed. Everyone gets the same problem.</span>
+                </div>
+              </div>
+              <div class="vibe-step">
+                <div class="step-num" aria-hidden="true">2</div>
+                <div class="step-text">
+                  <strong>You write your prompt</strong>
+                  <span>One prompt, no do-overs. Choose every word carefully.</span>
+                </div>
+              </div>
+              <div class="vibe-step">
+                <div class="step-num" aria-hidden="true">3</div>
+                <div class="step-text">
+                  <strong>AI generates the output</strong>
+                  <span>Your prompt goes into Gemini. The output speaks for you.</span>
+                </div>
+              </div>
+              <div class="vibe-step">
+                <div class="step-num" aria-hidden="true">4</div>
+                <div class="step-text">
+                  <strong>Judges score & rank</strong>
+                  <span>Correctness, efficiency, and elegance — best score advances.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       JOURNEY / FORMAT
+       ==================================================== -->
+  <section id="format" aria-labelledby="format-heading">
+    <div class="section-inner">
+      <div class="section-label" aria-hidden="true">Your Journey</div>
+      <h2 class="section-heading" id="format-heading">
+        Build. Pitch. <span class="accent">Win in One Day.</span>
+      </h2>
+      <p class="section-sub">
+        PromptWars In-Person is a high-energy, one-day vibe coding event. You walk in,
+        get a secret challenge on the spot, and have a few hours to build a working AI solution.
+      </p>
+
+      <div class="rounds-grid" role="list">
+
+        <article class="round-card reveal" role="listitem">
+          <div class="round-num">Step 01 · Before the Event</div>
+          <span class="round-emoji" aria-hidden="true">📋</span>
+          <h3 class="round-title">Register Your Interest</h3>
+          <p class="round-desc">
+            Register online to secure your spot. Space is limited — organizers
+            review profiles before sending out official confirmations.
+            Solo participation only.
+          </p>
+          <span class="round-pill">Solo · Limited Seats</span>
+        </article>
+
+        <article class="round-card featured reveal reveal-delay-2" role="listitem">
+          <div class="round-num">Step 02 · On the Day</div>
+          <span class="round-emoji" aria-hidden="true">🤫</span>
+          <h3 class="round-title">Secret Challenge Revealed</h3>
+          <p class="round-desc">
+            You walk into the venue not knowing what you'll build.
+            The challenge is revealed on the spot. Fast thinking
+            and clear prompting are your only tools.
+          </p>
+          <span class="round-pill">🔴 Secret Until Event Day</span>
+        </article>
+
+        <article class="round-card reveal reveal-delay-2" role="listitem">
+          <div class="round-num">Step 03 · The Sprint</div>
+          <span class="round-emoji" aria-hidden="true">⚡</span>
+          <h3 class="round-title">Build with AI</h3>
+          <p class="round-desc">
+            You have a fixed time window to build a working AI solution
+            using vibe coding — using Gemini as your primary tool.
+            Show that you can solve real problems with clear prompting.
+          </p>
+          <span class="round-pill">Timed Sprint · Gemini</span>
+        </article>
+
+        <article class="round-card reveal reveal-delay-3" role="listitem">
+          <div class="round-num">Step 04 · The Finish Line</div>
+          <span class="round-emoji" aria-hidden="true">🏆</span>
+          <h3 class="round-title">Pitch & Win</h3>
+          <p class="round-desc">
+            Present your solution to the judges. They evaluate on
+            fast thinking, solution quality, and prompting strategy.
+            Winners take home prizes, certificates, and bragging rights.
+          </p>
+          <span class="round-pill">Prizes · Certificates</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       RULES
+       ==================================================== -->
+  <section id="rules" aria-labelledby="rules-heading">
+    <div class="section-inner">
+      <div class="section-label" aria-hidden="true">Rules</div>
+      <h2 class="section-heading" id="rules-heading">
+        Fast thinking. <span class="accent">Clear prompting.</span>
+      </h2>
+      <p class="section-sub">
+        Official PromptWars rules, adapted for the FOSS NSS in-person college edition.
+      </p>
+
+      <div class="rules-grid" role="list">
+
+        <article class="rule-card reveal" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">🧍</div>
+          <div class="rule-body">
+            <h4>Solo Participation Only</h4>
+            <p>This is an individual challenge. No teams, no partners. Every participant competes alone.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal reveal-delay-1" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">🤫</div>
+          <div class="rule-body">
+            <h4>Challenge is Secret Until Day-Of</h4>
+            <p>The problem statement is only revealed at the event. No prior knowledge of the challenge — everyone starts equal.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal reveal-delay-2" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">⚡</div>
+          <div class="rule-body">
+            <h4>Build a Working Solution</h4>
+            <p>You must submit a functional AI-generated solution, not just a prompt. Use Gemini / Google AI Studio to build it.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal reveal-delay-3" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">⏱️</div>
+          <div class="rule-body">
+            <h4>Strict Time Limit</h4>
+            <p>You have a fixed sprint window to build and submit. Late submissions are not accepted under any circumstances.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">🤖</div>
+          <div class="rule-body">
+            <h4>AI Tools Allowed — Required, In Fact</h4>
+            <p>Use Gemini or any permitted AI tool to build your solution. That's the whole point — this is vibe coding, not manual coding.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal reveal-delay-1" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">🎓</div>
+          <div class="rule-body">
+            <h4>NSSCE Students Only</h4>
+            <p>Open exclusively to students of NSS College of Engineering, Palakkad. Carry your college ID to the venue.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal reveal-delay-2" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">⚖️</div>
+          <div class="rule-body">
+            <h4>Judges' Decision is Final</h4>
+            <p>Solutions are evaluated on fast thinking, prompting strategy, and solution quality. All judge decisions are final and binding.</p>
+          </div>
+        </article>
+
+        <article class="rule-card reveal reveal-delay-3" role="listitem">
+          <div class="rule-icon-box" aria-hidden="true">🚫</div>
+          <div class="rule-body">
+            <h4>No Harmful Prompts</h4>
+            <p>Prompts designed to exploit, harm, or produce inappropriate content result in immediate disqualification.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       REGISTER CTA
+       ==================================================== -->
+  <section id="register" aria-labelledby="register-heading">
+    <div class="section-inner">
+      <div class="register-card reveal">
+        <div class="register-eyebrow">
+          <span></span>
+          Ready to Compete?
+          <span></span>
+        </div>
+
+        <h2 class="register-heading" id="register-heading">
+          Claim your spot.<br />
+          <span class="grad">Write your legacy.</span>
+        </h2>
+
+        <p class="register-sub">
+          Seats are limited. Register now and show up ready to craft the prompt
+          no one else in the room could think of.
+        </p>
+
+        <a
+          href="#"
+          class="btn-primary"
+          id="main-register-btn"
+          aria-label="Register for Prompt Wars"
+          style="font-size:1.1rem; padding: 16px 40px;"
+        >
+          ⚡ Register Now
+        </a>
+
+        <div class="register-chips" role="list" aria-label="Event details">
+          <div class="info-chip" role="listitem">
+            <span class="chip-icon" aria-hidden="true">📍</span>
+            NSS College of Engineering
+          </div>
+          <div class="info-chip" role="listitem">
+            <span class="chip-icon" aria-hidden="true">📅</span>
+            Date TBA
+          </div>
+          <div class="info-chip" role="listitem">
+            <span class="chip-icon" aria-hidden="true">🤖</span>
+            Powered by Gemini
+          </div>
+          <div class="info-chip" role="listitem">
+            <span class="chip-icon" aria-hidden="true">🎓</span>
+            Students Only
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       FOOTER — matches fossnss.org dark footer
+       ==================================================== -->
+  <footer role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#" aria-label="Prompt Wars home">
+          <div class="footer-logo-icon" aria-hidden="true">PW</div>
+          <div class="footer-logo-text"><span>PROMPT WARS</span> × FOSS NSS</div>
+        </a>
+        <p class="footer-tagline">
+          An initiative by the Free and Open Source Software Cell of
+          NSS College of Engineering, Palakkad. Inspired by Google's
+          Build with AI programme.
+        </p>
+      </div>
+
+      <div class="footer-links-wrapper">
+        <div class="footer-section">
+          <h3>Event</h3>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#format">Format</a></li>
+            <li><a href="#rules">Rules</a></li>
+            <li><a href="#register">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>FOSS NSS</h3>
+          <ul>
+            <li><a href="https://fossnss.org/" target="_blank" rel="noopener noreferrer">Website</a></li>
+            <li><a href="https://github.com/fossnss" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://instagram.com/fossnss" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com/company/fossnss" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Inspired by</h3>
+          <ul>
+            <li><a href="https://promptwars.in/" target="_blank" rel="noopener noreferrer">Prompt Wars India</a></li>
+            <li><a href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © 2025 <a href="https://fossnss.org/" target="_blank" rel="noopener noreferrer">FOSS NSS</a>
+        · FOSS Cell, NSS College of Engineering, Palakkad ·
+        Made with <span style="color: #f87c56;">♥</span> and open source.
+      </p>
+
+      <div class="footer-socials" aria-label="Social media links">
+        <a href="https://github.com/fossnss" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+        <a href="https://instagram.com/fossnss" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="https://linkedin.com/company/fossnss" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
